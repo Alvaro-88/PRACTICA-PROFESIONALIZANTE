@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Menú de Restaurante</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header>
+        <h1 class="logo">Mi Restaurante</h1>
+        <input type="text" id="search-input" placeholder="Buscar productos...">
+        <div class="auth-buttons">
+            <button id="login-btn">Iniciar Sesión</button>
+            <button id="register-btn">Registrarse</button>
+            <button id="logout-btn" class="hidden">Cerrar Sesión</button>
+        </div>
+    </header>
+
+    <div id="app-container">
+        <main id="main-menu-page">
+            <div id="left-section">
+                <h2>Menú</h2>
+                <nav id="category-nav"></nav>
+                <section id="menu"></section>
+            </div>
+            
+            <aside id="cart">
+                <h2>🛒 Carrito</h2>
+                <ul id="cart-items"></ul>
+                <p class="cart-total">Total: $<span id="total-price">0.00</span></p>
+                <a href="checkout.html" id="checkout-link">
+                    <button id="checkout-button">Finalizar Compra</button> 
+                </a>
+            </aside>
+        </main>
+
+        <div id="auth-modal" class="modal">
+            <div class="modal-content auth-modal-content">
+                <span class="close-btn">&times;</span>
+                <div class="auth-header">
+                    <h2 id="form-title"></h2>
+                </div>
+                <div class="auth-toggle">
+                    <button id="login-toggle-btn" class="toggle-btn active">Iniciar Sesión</button>
+                    <button id="register-toggle-btn" class="toggle-btn">Registrarse</button>
+                </div>
+                <form id="auth-form">
+                    <input type="text" id="auth-username" placeholder="Usuario" required>
+                    <input type="email" id="auth-email" placeholder="Email" class="hidden">
+                    <input type="password" id="auth-password" placeholder="Contraseña" required>
+                    <input type="password" id="confirm-password" placeholder="Confirmar Contraseña" class="hidden">
+                    <div id="auth-error" class="error"></div>
+                    <button type="submit" id="submit-btn"></button>
+                </form>
+            </div>
+        </div>
+
+        <div id="product-modal" class="modal">
+            <div class="modal-content product-modal-content">
+                <span class="close-btn product-modal-close-btn">&times;</span>
+                <img id="modal-image" src="" alt="Imagen del producto">
+                <h3 id="modal-name"></h3>
+                <p id="modal-price"></p>
+                <p id="modal-description"></p>
+                <div id="modal-customization">
+                    <h4>Opciones de Personalización</h4>
+                    <div id="customization-options"></div>
+                </div>
+                <button id="modal-add-to-cart-btn">Agregar al carrito</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
